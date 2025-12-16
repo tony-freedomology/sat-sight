@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbar */
+@layer base {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(115, 115, 115, 0.4);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(115, 115, 115, 0.6);
+  }
+
+  /* Selection color */
+  ::selection {
+    background: rgba(247, 147, 26, 0.3);
+  }
+
+  /* Focus outline */
+  *:focus-visible {
+    outline: 2px solid #F7931A;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Glass effect cards */
+  .glass-card {
+    @apply bg-dark-900/50 backdrop-blur-xl border border-dark-700/50 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:bg-dark-800/50 hover:border-dark-600/50;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-bitcoin-400 to-bitcoin-600 bg-clip-text text-transparent;
+  }
+
+  /* Bitcoin glow effect */
+  .bitcoin-glow {
+    box-shadow: 0 0 20px rgba(247, 147, 26, 0.2),
+                0 0 40px rgba(247, 147, 26, 0.1);
+  }
+
+  /* Animated gradient background */
+  .animated-gradient {
+    background: linear-gradient(
+      135deg,
+      rgba(247, 147, 26, 0.1) 0%,
+      rgba(247, 147, 26, 0.05) 50%,
+      rgba(247, 147, 26, 0.1) 100%
+    );
+    background-size: 200% 200%;
+    animation: gradient-shift 8s ease infinite;
+  }
+
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-gradient-to-r from-dark-800 via-dark-700 to-dark-800 bg-[length:200%_100%] animate-shimmer rounded;
+  }
+
+  /* Button styles */
+  .btn-primary {
+    @apply bg-bitcoin-500 text-white font-semibold px-6 py-3 rounded-xl
+           transition-all duration-200 hover:bg-bitcoin-600 hover:shadow-glow
+           active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-800 text-white font-medium px-6 py-3 rounded-xl
+           border border-dark-700 transition-all duration-200
+           hover:bg-dark-700 hover:border-dark-600 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-dark-300 font-medium px-4 py-2 rounded-lg
+           transition-all duration-200 hover:text-white hover:bg-dark-800;
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full bg-dark-900 border border-dark-700 rounded-xl px-4 py-3
+           text-white placeholder:text-dark-500 transition-all duration-200
+           focus:border-bitcoin-500 focus:ring-1 focus:ring-bitcoin-500/50;
+  }
+
+  /* Card sections */
+  .card {
+    @apply bg-dark-900 border border-dark-800 rounded-2xl p-6;
+  }
+
+  .card-header {
+    @apply text-lg font-semibold text-white mb-4;
+  }
+
+  /* Stat display */
+  .stat-value {
+    @apply text-3xl font-bold text-white tracking-tight;
+  }
+
+  .stat-label {
+    @apply text-sm text-dark-400 font-medium;
+  }
+
+  /* Nav link */
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-dark-400
+           transition-all duration-200 hover:text-white hover:bg-dark-800;
+  }
+
+  .nav-link-active {
+    @apply nav-link text-white bg-dark-800 border-l-2 border-bitcoin-500;
+  }
+}
+
+/* Chart customizations */
+@layer utilities {
+  .chart-tooltip {
+    @apply bg-dark-900/95 backdrop-blur-sm border border-dark-700 rounded-lg px-3 py-2 shadow-xl;
+  }
+}
+
+/* Light mode overrides */
+.light {
+  .glass-card {
+    @apply bg-white/80 border-dark-200/50;
+  }
+
+  .card {
+    @apply bg-white border-dark-200;
+  }
+
+  .input {
+    @apply bg-white border-dark-300 text-dark-900 placeholder:text-dark-400;
+  }
+
+  .nav-link {
+    @apply text-dark-500 hover:text-dark-900 hover:bg-dark-100;
+  }
+
+  .nav-link-active {
+    @apply text-dark-900 bg-dark-100;
+  }
+}
+
+
